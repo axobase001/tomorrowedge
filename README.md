@@ -452,7 +452,7 @@ A model that sees images does not need to be the model that writes code. A model
 
 ## Current Status
 
-Current version: `1.6.5`.
+Current version: `1.6.6`.
 
 Release line: Canopus.
 

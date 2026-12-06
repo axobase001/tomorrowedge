@@ -35,7 +35,7 @@ export const providerConfigSchema = z.object({
   models: z.array(providerModelConfigSchema).default([]),
   api_format: providerApiFormatSchema.default("openai_chat"),
   auth_header: providerAuthHeaderSchema.default("bearer"),
-  extra_headers: z.record(z.string()).default({}),
+  extra_headers: z.record(z.string(), z.string()).default({}),
   requestTimeoutMs: z.number().int().positive().default(60_000),
   maxRetries: z.number().int().nonnegative().default(1),
   retryBaseDelayMs: z.number().int().positive().default(1000)
@@ -67,7 +67,7 @@ export const externalAgentConfigSchema = z.object({
   command: z.string().default(""),
   args: z.array(z.string()).default([]),
   cwd: z.string().optional(),
-  env: z.record(z.string()).default({}),
+  env: z.record(z.string(), z.string()).default({}),
   proxyPort: z.number().int().min(1).max(65_535).optional(),
   autoStart: z.boolean().default(false),
   startupTimeoutMs: z.number().int().positive().default(10_000),
@@ -76,7 +76,7 @@ export const externalAgentConfigSchema = z.object({
   capabilities: z.array(z.string()).default([]),
   roles: z.array(agentRoleSchema).default([]),
   trustLevel: externalAgentTrustLevelSchema.default("medium"),
-  costProfile: z.record(z.unknown()).optional(),
+  costProfile: z.record(z.string(), z.unknown()).optional(),
   notes: z.string().optional()
 });
 
@@ -118,7 +118,7 @@ export const orchestrationAdapterConfigSchema = z.object({
   enabled: z.boolean().default(false),
   module: z.string().default(""),
   entrypoint: z.string().default(""),
-  options: z.record(z.unknown()).default({})
+  options: z.record(z.string(), z.unknown()).default({})
 });
 
 export const mcpToolAdapterConfigSchema = z.object({
@@ -230,17 +230,17 @@ export const configSchema = z.object({
     policy: shellPolicySchema.optional(),
     verification_allowlist: z.array(z.string()).default(["npm", "node", "npx", "pnpm", "yarn", "python", "python3", "pytest", "tsx", "tsc", "vitest", "jest", "cargo", "rustc", "make", "cmake", "go", "uv", "pip", "bun", "deno"])
   }).default({ policy: undefined, verification_allowlist: ["npm", "node", "npx", "pnpm", "yarn", "python", "python3", "pytest", "tsx", "tsc", "vitest", "jest", "cargo", "rustc", "make", "cmake", "go", "uv", "pip", "bun", "deno"] }),
-  providers: z.record(providerConfigSchema),
-  agents: z.record(agentConfigSchema),
-  external_agents: z.record(externalAgentConfigSchema).default({}),
-  agent_capabilities: z.record(agentCapabilityConfigSchema).default({}),
-  chief_agent: chiefAgentConfigSchema.default({}),
+  providers: z.record(z.string(), providerConfigSchema),
+  agents: z.record(z.string(), agentConfigSchema),
+  external_agents: z.record(z.string(), externalAgentConfigSchema).default({}),
+  agent_capabilities: z.record(z.string(), agentCapabilityConfigSchema).default({}),
+  chief_agent: chiefAgentConfigSchema.prefault({}),
   orchestration: z.object({
     backend: orchestrationBackendSchema.default("native"),
-    langgraph: orchestrationAdapterConfigSchema.default({}),
-    crewai: orchestrationAdapterConfigSchema.default({}),
-    autogen: orchestrationAdapterConfigSchema.default({}),
-    mcp_tools: mcpToolAdapterConfigSchema.default({})
+    langgraph: orchestrationAdapterConfigSchema.prefault({}),
+    crewai: orchestrationAdapterConfigSchema.prefault({}),
+    autogen: orchestrationAdapterConfigSchema.prefault({}),
+    mcp_tools: mcpToolAdapterConfigSchema.prefault({})
   }),
   debate: z.object({
     enabled: z.boolean().default(true),

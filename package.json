@@ -1,6 +1,6 @@
 {
   "name": "@axobase001/tomorrowedge",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "description": "Local orchestration, governance, and strategy-evolution runtime for heterogeneous Coding Agents.",
   "type": "module",
   "bin": {
@@ -132,9 +132,9 @@
     "ink": "^5.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "simple-git": "^3.27.0",
+    "simple-git": "^4.2.1",
     "yaml": "^2.7.0",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/diff": "^7.0.2",

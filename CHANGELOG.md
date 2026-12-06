@@ -7,6 +7,47 @@ Changelog: newest changes first, grouped by release and by change type.
 
 ## [Unreleased]
 
+## [1.6.6] - 2026-12-07
+
+1.6.6 is a Canopus security, persistence, and Cockpit hardening release
+packaging atomic state writes, serialized memory/trace persistence, stricter
+shell/full-mode safeguards, session continuation scaffolding, and Cockpit
+visual polish.
+
+### Added
+
+- Added the Cockpit session continuation scaffold across the local Cockpit API,
+  view model, and React composer/workflow panels.
+- Added Cockpit visual language foundations and an additive `@layer te-polish`
+  stylesheet pass preserving existing layout and Playwright contracts.
+- Documented Requesty (`https://router.requesty.ai/v1`) as an OpenAI-compatible
+  provider option in `.env.example`, `docs/CONFIG.md`, and `docs/PROVIDERS.md`.
+
+### Changed
+
+- Defaulted approved shell executions to allowlist enforcement across the
+  Cockpit approval executor, agent graph executor, shell tool, and TUI actions.
+- Required explicit full-mode Cockpit confirmation before high-privilege runs.
+- Added Cockpit `Host`-header validation, realpath-aware undo-restore path
+  containment, and hardened shell-guard routing for Canopus control-plane
+  commands.
+- Removed query-string Cockpit nonce authentication, broadened credential
+  assignment scanning, and tightened strict `doctor` CLI smoke checks.
+- Upgraded `simple-git` to v4, `zod` to v4 (updating `src/config/schema.ts`
+  record/prefault schemas), and transitive dependencies to clear all high and
+  critical `npm audit` advisories.
+
+### Fixed
+
+- Wrote evidence, status store, task memory, and trace persistence files
+  atomically to prevent truncated or corrupted state on interruption, and
+  ignored unsupported directory `fsync` errors (such as `EPERM` on Windows)
+  in `syncDirectory`.
+- Serialized task memory and trace writes behind file locks to prevent
+  concurrent write races.
+- Hardened Cockpit live event streams, reconnect handling, and shell command
+  timeouts.
+
 ## [1.6.5] - 2026-06-20
 
 1.6.5 is a Terminal-Bench adapter hardening patch focused on making strong-agent

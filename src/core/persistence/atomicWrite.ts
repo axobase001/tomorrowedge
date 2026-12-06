@@ -32,11 +32,18 @@ export async function writeFileAtomic(filePath: string, content: string, options
   }
 }
 
+const UNSUPPORTED_DIR_SYNC_CODES = new Set(["EPERM", "EINVAL", "EBADF", "EISDIR", "ENOTSUP", "EOPNOTSUPP"]);
+
 async function syncDirectory(dir: string): Promise<void> {
   const handle = await open(dir, "r").catch(() => undefined);
   if (!handle) return;
   try {
     await handle.sync();
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException | undefined)?.code;
+    if (!code || !UNSUPPORTED_DIR_SYNC_CODES.has(code)) {
+      throw error;
+    }
   } finally {
     await handle.close();
   }
